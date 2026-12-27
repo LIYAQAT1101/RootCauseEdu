@@ -31,7 +31,7 @@ export function TopNav({
           onClick={() => onNavigate('workspace')}
           className="font-display whitespace-nowrap shrink-0 text-lg font-bold tracking-tight text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-700 sm:text-xl"
         >
-          TraceMind
+          RootCause Edu
         </button>
 
         <nav aria-label="Primary navigation" className="flex items-center gap-3.5 sm:gap-7">

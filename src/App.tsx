@@ -44,8 +44,8 @@ import {
 import { DiagnosticTraceDrawer } from './components/DiagnosticTraceDrawer';
 import { JudgeWalkthroughStrip } from './components/JudgeWalkthroughStrip';
 
-const STORAGE_SESSIONS_KEY = 'tracemind_sessions_v1';
-const STORAGE_TONE_KEY = 'tracemind_tone_v1';
+const STORAGE_SESSIONS_KEY = 'rootcause_edu_sessions_v1';
+const STORAGE_TONE_KEY = 'rootcause_edu_tone_v1';
 
 function loadSessions(): DiagnosticSession[] {
   try {
@@ -176,6 +176,7 @@ export default function App() {
       setClarifyingPrompt(null);
       setErrorMessage(null);
       setCanRetry(false);
+      setWalkthroughActive(false);
       setActiveView('workspace');
 
       const instantDemo = findInstantDemoDiagnosis({
@@ -663,6 +664,7 @@ export default function App() {
       problem: activeSession.problem,
       rootTitle: rootNode.title,
       rootSummary: rootNode.summary,
+      previousQuestion: activeSession.transferProblem?.question,
     });
 
     updateSession(activeSession.id, (s) => ({
@@ -730,6 +732,7 @@ export default function App() {
       : branch.nodes.find((n) => n.role === 'root') ?? branch.nodes[0];
     setActiveSessionId(target.id);
     setSelectedNodeId(defaultNode?.id ?? '');
+    setWalkthroughActive(false);
     setActiveView('workspace');
   };
 
@@ -738,6 +741,7 @@ export default function App() {
     if (activeSessionId === sessionId) {
       setActiveSessionId(null);
       setSelectedNodeId('');
+      setWalkthroughActive(false);
     }
   };
 
@@ -997,8 +1001,8 @@ export default function App() {
 
       <footer className="mt-auto border-t border-slate-200/80 bg-white py-4">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-4 text-xs text-slate-500 sm:px-6 lg:px-8">
-          <span>TraceMind · Misconception &amp; Prerequisite Diagnostic Engine</span>
-          <span>SLAY HACKS 2026 · Instant local diagnosis • Zero spoilers</span>
+          <span>RootCause Edu · Misconception &amp; Prerequisite Diagnostic Engine</span>
+          <span>ConstructEd 2026 · Instant local diagnosis • Zero spoilers</span>
         </div>
       </footer>
 
@@ -1012,7 +1016,11 @@ export default function App() {
         />
       )}
 
-      <Toast message={toastMessage} onDismiss={() => setToastMessage(null)} />
+      <Toast
+        message={toastMessage}
+        onDismiss={() => setToastMessage(null)}
+        elevated={walkthroughActive && activeView === 'workspace' && Boolean(activeSession)}
+      />
     </div>
   );
 }

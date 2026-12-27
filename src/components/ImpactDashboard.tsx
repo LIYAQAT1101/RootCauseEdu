@@ -77,7 +77,7 @@ export function ImpactDashboard({
   const handleExportJson = () => {
     downloadFile(
       formatProgressExportJson(sessions),
-      `tracemind-progress-${new Date().toISOString().slice(0, 10)}.json`,
+      `rootcause-edu-progress-${new Date().toISOString().slice(0, 10)}.json`,
       'application/json',
     );
   };
@@ -130,26 +130,42 @@ export function ImpactDashboard({
   const handleExportText = () => {
     downloadFile(
       formatReportText(sessions),
-      `tracemind-report-${new Date().toISOString().slice(0, 10)}.txt`,
+      `rootcause-edu-report-${new Date().toISOString().slice(0, 10)}.txt`,
       'text/plain;charset=utf-8',
     );
   };
 
   const handleCopyTeacherSummary = async () => {
     try {
-      await navigator.clipboard.writeText(teacherSummaryText);
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        await navigator.clipboard.writeText(teacherSummaryText);
+      } else {
+        throw new Error('Clipboard API unavailable');
+      }
       setCopiedTeacher(true);
       setTimeout(() => setCopiedTeacher(false), 2500);
     } catch {
-      // Fallback if clipboard API unavailable
-      setCopiedTeacher(false);
+      const textarea = document.createElement('textarea');
+      textarea.value = teacherSummaryText;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        setCopiedTeacher(true);
+        setTimeout(() => setCopiedTeacher(false), 2500);
+      } catch {
+        setCopiedTeacher(false);
+      }
+      document.body.removeChild(textarea);
     }
   };
 
   const handleDownloadTeacherSummary = () => {
     downloadFile(
       teacherSummaryText,
-      `tracemind-teacher-summary-${new Date().toISOString().slice(0, 10)}.txt`,
+      `rootcause-edu-teacher-summary-${new Date().toISOString().slice(0, 10)}.txt`,
       'text/plain;charset=utf-8',
     );
   };
@@ -199,7 +215,7 @@ export function ImpactDashboard({
             accept=".json,application/json"
             onChange={handleImportFile}
             className="hidden"
-            aria-label="Import TraceMind progress JSON file"
+            aria-label="Import RootCause Edu progress JSON file"
           />
           <button
             type="button"
@@ -302,7 +318,7 @@ export function ImpactDashboard({
 
           <div className="rounded-lg border border-indigo-200 bg-indigo-50/45 p-4">
             <p className="text-xs font-semibold text-indigo-800">
-              TraceMind Diagnostic Graph
+              RootCause Edu Diagnostic Graph
             </p>
             <h2 className="font-display mt-1 text-base font-semibold text-slate-950">
               Verified Prerequisite Repair
@@ -419,7 +435,7 @@ export function ImpactDashboard({
           </h2>
           <p className="mx-auto mt-2 max-w-md text-sm text-slate-600">
             Diagnose a misconception, try a sample scenario, or import a previously exported
-            TraceMind JSON file to restore progress across devices.
+            RootCause Edu JSON file to restore progress across devices.
           </p>
           <button
             type="button"
@@ -618,7 +634,7 @@ export function ImpactDashboard({
                             ) : session.repaired ? (
                               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-800">
                                 <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                                Repaired
+                                {session.transferSolved ? 'Repaired · Transfer Passed' : 'Repaired'}
                               </span>
                             ) : (
                               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-red-700">

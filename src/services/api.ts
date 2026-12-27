@@ -96,9 +96,11 @@ export async function generateTransferProblem(params: {
   problem: string;
   rootTitle: string;
   rootSummary: string;
+  previousQuestion?: string;
 }): Promise<TransferProblem> {
   return generateTransferLocally({
     subject: params.subject,
     rootTitle: params.rootTitle,
+    previousQuestion: params.previousQuestion,
   });
 }

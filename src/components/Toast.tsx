@@ -4,9 +4,10 @@ import { CheckCircle2, X } from 'lucide-react';
 interface ToastProps {
   message: string | null;
   onDismiss: () => void;
+  elevated?: boolean;
 }
 
-export function Toast({ message, onDismiss }: ToastProps) {
+export function Toast({ message, onDismiss, elevated = false }: ToastProps) {
   useEffect(() => {
     if (!message) return;
     const timer = setTimeout(onDismiss, 4500);
@@ -19,7 +20,9 @@ export function Toast({ message, onDismiss }: ToastProps) {
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-5 right-5 z-50 flex max-w-sm items-center gap-3 rounded-xl border border-emerald-200 bg-white px-4 py-3 text-sm font-medium text-emerald-950 shadow-lg"
+      className={`no-print fixed right-5 z-50 flex max-w-sm items-center gap-3 rounded-xl border border-emerald-200 bg-white px-4 py-3 text-sm font-medium text-emerald-950 shadow-lg transition-all duration-200 ${
+        elevated ? 'bottom-32 sm:bottom-28' : 'bottom-5'
+      }`}
     >
       <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
       <span className="leading-snug">{message}</span>

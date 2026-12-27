@@ -68,7 +68,7 @@ export function DiagnosticInputPanel({
               Trace what went wrong
             </h2>
             <p className="mt-1 text-sm leading-relaxed text-slate-600">
-              Paste your question below or load an instant scenario. TraceMind finds the hidden
+              Paste your question below or load an instant scenario. RootCause Edu finds the hidden
               broken prerequisite instead of handing you the final answer.
             </p>
           </div>
@@ -308,7 +308,7 @@ export function DiagnosticInputPanel({
             </div>
           </div>
           <p className="mt-2.5 text-[11px] leading-relaxed text-slate-500">
-            TraceMind isolates the faulty rule before unlocking your original problem and a fresh transfer check.
+            RootCause Edu isolates the faulty rule before unlocking your original problem and a fresh transfer check.
           </p>
         </div>
 
@@ -395,7 +395,7 @@ export function DiagnosticInputPanel({
 
         <div className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
           <h3 className="font-display text-base font-semibold text-slate-950">
-            How TraceMind rebuilds mastery
+            How RootCause Edu rebuilds mastery
           </h3>
           <ol className="mt-3 space-y-2.5 text-sm text-slate-600">
             <li className="flex items-baseline gap-3">

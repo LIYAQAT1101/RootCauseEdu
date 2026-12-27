@@ -259,7 +259,7 @@ export function KnowledgeGraph({
           <button
             type="button"
             aria-label="Zoom out graph"
-            onClick={() => setZoom((z) => Math.max(0.7, Number((z - 0.12).toFixed(2))))}
+            onClick={() => setZoom((z) => Math.max(Math.min(0.4, fitZoom), Number((z - 0.12).toFixed(2))))}
             className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-indigo-700"
           >
             <Minus className="h-3.5 w-3.5" aria-hidden="true" />

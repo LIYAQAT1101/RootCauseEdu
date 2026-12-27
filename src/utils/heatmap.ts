@@ -47,6 +47,8 @@ export function computeConfidenceAccuracyMatrix(
 }
 
 export interface DiagnosticReportPayload {
+  product: 'RootCause Edu';
+  event: 'ConstructEd 2026';
   timestamp: string;
   subject: string;
   ruleId: string;
@@ -77,6 +79,8 @@ export function buildDiagnosticReportPayload(
   const coachingTone = TONE_OPTIONS.find((t) => t.id === tone)?.label ?? 'Encouraging Mentor';
 
   return {
+    product: 'RootCause Edu',
+    event: 'ConstructEd 2026',
     timestamp: session.updatedAt || session.createdAt || new Date().toISOString(),
     subject: session.subject,
     ruleId,
@@ -92,5 +96,5 @@ export function buildDiagnosticReportPayload(
 export function formatDiagnosticReportFilename(subject: string, ruleId: string): string {
   const cleanSubject = subject.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'session';
   const cleanRule = ruleId.toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-|-$/g, '') || 'rule';
-  return `tracemind-report-${cleanSubject}-${cleanRule}.json`;
+  return `rootcause-edu-report-${cleanSubject}-${cleanRule}.json`;
 }

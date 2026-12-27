@@ -1,77 +1,24 @@
-import { useCallback, useEffect, useState } from 'react';
-import {
-  AI_COOLDOWN_SECONDS,
-  AI_SESSION_CAP,
-  computeCooldownRemainingMs,
-  getQuotaState,
-  readSessionAiCalls,
-  SESSION_CAP_MESSAGE,
-  writeSessionAiCalls,
-} from '../utils/rateLimit';
+import { useCallback } from 'react';
+import { AI_SESSION_CAP, getQuotaState } from '../utils/rateLimit';
 
+/**
+ * Client-side mode runs every diagnostic, Feynman check, and transfer check
+ * instantaneously in the browser with zero network requests, so no artificial
+ * cooldown or 25-call backend lockout is applied.
+ */
 export function useAiGuard() {
-  const [callsUsed, setCallsUsed] = useState<number>(() => readSessionAiCalls());
-  const [lastCallAt, setLastCallAt] = useState<number | null>(null);
-  const [cooldownSecondsLeft, setCooldownSecondsLeft] = useState(0);
+  const quota = getQuotaState(0, AI_SESSION_CAP);
 
-  useEffect(() => {
-    if (!lastCallAt) {
-      setCooldownSecondsLeft(0);
-      return;
-    }
-
-    const tick = () => {
-      const remainingMs = computeCooldownRemainingMs(lastCallAt, Date.now(), AI_COOLDOWN_SECONDS);
-      const sec = Math.ceil(remainingMs / 1000);
-      setCooldownSecondsLeft(sec);
-      if (remainingMs <= 0) {
-        setLastCallAt(null);
-      }
-    };
-
-    tick();
-    const timer = setInterval(tick, 250);
-    return () => clearInterval(timer);
-  }, [lastCallAt]);
-
-  const quota = getQuotaState(callsUsed, AI_SESSION_CAP);
-  const isCoolingDown = cooldownSecondsLeft > 0;
-  const blocked = quota.limitReached || isCoolingDown;
-
-  const startCooldown = useCallback(() => {
-    setLastCallAt(Date.now());
-  }, []);
-
-  const consumeCall = useCallback(() => {
-    setCallsUsed((prev) => {
-      const next = prev + 1;
-      writeSessionAiCalls(next);
-      return next;
-    });
-    setLastCallAt(Date.now());
-  }, []);
-
-  const refundCall = useCallback(() => {
-    setCallsUsed((prev) => {
-      const next = Math.max(0, prev - 1);
-      writeSessionAiCalls(next);
-      return next;
-    });
-  }, []);
-
-  const getBlockReason = useCallback((): string | null => {
-    if (quota.limitReached) return SESSION_CAP_MESSAGE;
-    if (cooldownSecondsLeft > 0) {
-      return `Please wait ${cooldownSecondsLeft}s before sending another request.`;
-    }
-    return null;
-  }, [quota.limitReached, cooldownSecondsLeft]);
+  const startCooldown = useCallback(() => {}, []);
+  const consumeCall = useCallback(() => {}, []);
+  const refundCall = useCallback(() => {}, []);
+  const getBlockReason = useCallback((): string | null => null, []);
 
   return {
     quota,
-    cooldownSecondsLeft,
-    isCoolingDown,
-    blocked,
+    cooldownSecondsLeft: 0,
+    isCoolingDown: false,
+    blocked: false,
     startCooldown,
     consumeCall,
     refundCall,

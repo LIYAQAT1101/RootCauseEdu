@@ -248,10 +248,12 @@ test('impact metrics calculate repair rate, independent solve rate, error breakd
   assert.equal(metrics.totalHintsUsed, 1);
 
   const json = JSON.parse(formatReportJson(sessions));
-  assert.equal(json.product, 'TraceMind');
+  assert.equal(json.product, 'RootCause Edu');
+  assert.equal(json.event, 'ConstructEd 2026');
   assert.equal(json.sessions.length, 2);
 
   const text = formatReportText(sessions);
-  assert.match(text, /TRACEMIND/);
+  assert.match(text, /ROOTCAUSE EDU/);
+  assert.match(text, /ConstructEd 2026/);
   assert.match(text, /Independent/);
 });

@@ -135,7 +135,8 @@ export function formatProgressExportJson(sessions: DiagnosticSession[]): string 
     {
       schemaVersion: 2,
       exportedAt: new Date().toISOString(),
-      product: 'TraceMind',
+      product: 'RootCause Edu',
+      event: 'ConstructEd 2026',
       metrics,
       sessions,
     },
@@ -152,7 +153,7 @@ export function parseImportedProgressJson(rawJson: string): {
   try {
     parsed = JSON.parse(rawJson);
   } catch {
-    throw new Error('This file is not valid JSON. Please select a TraceMind progress export.');
+    throw new Error('This file is not valid JSON. Please select a RootCause Edu progress export.');
   }
 
   let candidateList: unknown[];
@@ -161,7 +162,7 @@ export function parseImportedProgressJson(rawJson: string): {
   } else if (isRecord(parsed) && Array.isArray(parsed.sessions)) {
     candidateList = parsed.sessions;
   } else {
-    throw new Error('Missing "sessions" list. Please import a file exported from TraceMind.');
+    throw new Error('Missing "sessions" list. Please import a file exported from RootCause Edu.');
   }
 
   const sessions: DiagnosticSession[] = [];
@@ -177,7 +178,7 @@ export function parseImportedProgressJson(rawJson: string): {
 
   if (sessions.length === 0 && candidateList.length > 0) {
     throw new Error(
-      'No compatible TraceMind sessions were found in this file. Note: summary-only exports from older builds cannot restore full graphs.',
+      'No compatible RootCause Edu sessions were found in this file. Note: summary-only exports from older builds cannot restore full graphs.',
     );
   }
 
@@ -229,7 +230,7 @@ export function formatTeacherSummary(sessions: DiagnosticSession[]): string {
   const transferVerifiedCount = sessions.filter((s) => s.transferSolved).length;
 
   const lines: string[] = [
-    'TRACEMIND — TEACHER & CLASSROOM DIAGNOSTIC SUMMARY',
+    'ROOTCAUSE EDU — TEACHER & CLASSROOM DIAGNOSTIC SUMMARY (ConstructEd 2026)',
     `Generated: ${new Date().toLocaleString()}`,
     '====================================================',
     '',

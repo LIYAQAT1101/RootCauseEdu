@@ -1,6 +1,6 @@
 export const AI_SESSION_CAP = 25;
 export const AI_COOLDOWN_SECONDS = 3;
-export const AI_CALLS_STORAGE_KEY = 'tracemind_ai_calls_v1';
+export const AI_CALLS_STORAGE_KEY = 'rootcause_edu_ai_calls_v1';
 
 export interface SessionQuotaState {
   used: number;

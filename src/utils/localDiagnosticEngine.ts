@@ -976,7 +976,7 @@ function makeCustomDiagnosis(params: {
 
   // Add a clear, honest contextual note when a photo was uploaded in frontend-only mode.
   if (params.hasImage) {
-    base.primary.diagnosisSummary = `Your photo attachment was compressed and loaded cleanly. In client-side mode, TraceMind mapped a core ${params.subject} prerequisite check so you can walk through the full 60-second repair loop instantly.`;
+    base.primary.diagnosisSummary = `Your photo attachment was compressed and loaded cleanly. In client-side mode, RootCause Edu mapped a core ${params.subject} prerequisite check so you can walk through the full 60-second repair loop instantly.`;
   } else if (params.problem.trim()) {
     const snippet = params.problem.trim().slice(0, 90);
     const targetNode = base.primary.nodes.find((n) => n.role === 'target');
@@ -1221,17 +1221,71 @@ export function verifySolutionLocally(params: {
   };
 }
 
+const ALTERNATE_TRANSFERS: Record<Subject, TransferProblem> = {
+  Physics: {
+    title: 'Pendulum at Maximum Swing',
+    question:
+      'A playground swing reaches its highest point at the front of its arc and stops for a blink before swinging back. Explain whether its net acceleration is zero at that instant and why.',
+    conceptFocus: 'Velocity vs. Acceleration',
+    hint: 'Think about gravity and tension right before and right after the pause—does the swing stay frozen in mid-air?',
+  },
+  'Computer Science': {
+    title: 'Countdown List Traversal',
+    question:
+      'A recursive function walks down a linked list by calling walk(node.next) without checking if node is null. What happens and what stopping check fixes it?',
+    conceptFocus: 'Recursive Base Case',
+    hint: 'Name the smallest empty state where the function must stop calling itself and return immediately.',
+  },
+  Economics: {
+    title: 'New Battery Breakthrough',
+    question:
+      'A breakthrough halves the cost of EV batteries overnight. Does this cause a shift of the EV supply curve or a movement along it—and what happens to price and quantity?',
+    conceptFocus: 'Curve Shift vs. Movement Along',
+    hint: 'Ask whether the change is the product’s own price or an outside input cost.',
+  },
+  Math: {
+    title: 'Negative Sign Distribution',
+    question:
+      'Expand −3(2x − 5) and explain why the second term becomes positive instead of negative.',
+    conceptFocus: 'Distributive Property & Sign Grouping',
+    hint: 'Multiply every term inside the parentheses by −3, including the sign attached to 5.',
+  },
+  Biology: {
+    title: 'Enzyme pH Denaturation',
+    question:
+      'If a stomach enzyme designed for pH 2 is placed in neutral water (pH 7), explain how its active site changes and why reaction speed drops.',
+    conceptFocus: 'Structure Determines Function',
+    hint: 'Connect the 3D shape of the active site to substrate binding.',
+  },
+  Other: {
+    title: 'Rule Transfer Check',
+    question:
+      'Create a brand-new everyday example that uses the exact same core rule you just repaired, and explain why the rule still holds.',
+    conceptFocus: 'Concept Generalization',
+    hint: 'Keep the underlying mechanism identical while swapping out the surface story.',
+  },
+};
+
 export function generateTransferLocally(params: {
   subject: Subject;
   rootTitle: string;
+  previousQuestion?: string;
 }): TransferProblem {
   const key = params.rootTitle.toLowerCase();
-  if (/distribut|parenthes/.test(key)) return structuredClone(TRANSFER_BANK.Math);
-  if (/velocity|accelerat|zero|gravity|kinematic/.test(key))
-    return structuredClone(TRANSFER_BANK.Physics);
-  if (/base case|stack|recurs/.test(key))
-    return structuredClone(TRANSFER_BANK['Computer Science']);
-  if (/shift|curve|supply|demand|shock/.test(key))
-    return structuredClone(TRANSFER_BANK.Economics);
-  return structuredClone(TRANSFER_BANK[params.subject] ?? TRANSFER_BANK.Other);
+  let bucket: Subject = params.subject;
+  if (/distribut|parenthes/.test(key)) bucket = 'Math';
+  else if (/velocity|accelerat|zero|gravity|kinematic/.test(key)) bucket = 'Physics';
+  else if (/base case|stack|recurs/.test(key)) bucket = 'Computer Science';
+  else if (/shift|curve|supply|demand|shock/.test(key)) bucket = 'Economics';
+
+  const primary = TRANSFER_BANK[bucket] ?? TRANSFER_BANK.Other;
+  const alternate = ALTERNATE_TRANSFERS[bucket] ?? ALTERNATE_TRANSFERS.Other;
+
+  if (
+    params.previousQuestion &&
+    params.previousQuestion.trim() === primary.question.trim()
+  ) {
+    return structuredClone(alternate);
+  }
+  return structuredClone(primary);
 }

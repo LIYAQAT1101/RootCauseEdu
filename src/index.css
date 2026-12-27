@@ -99,6 +99,12 @@
 @media print {
   body {
     background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body.has-print-card > *:not(#print-card-portal) {
+    display: none !important;
   }
 
   header,
@@ -107,10 +113,31 @@
     display: none !important;
   }
 
-  .print-only-card {
+  #print-card-portal {
+    position: static !important;
+    inset: auto !important;
     display: block !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    backdrop-filter: none !important;
+  }
+
+  #print-card-portal .print-card-dialog {
+    max-height: none !important;
+    max-width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  #print-card-portal .print-card-scroll {
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  #print-card-portal .print-card-sheet {
     margin: 0 auto !important;
-    max-width: 680px !important;
+    max-width: 700px !important;
     border: 2px solid #312e81 !important;
     border-radius: 16px !important;
     padding: 32px !important;

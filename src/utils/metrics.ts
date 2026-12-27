@@ -101,7 +101,8 @@ export function formatReportJson(sessions: DiagnosticSession[]): string {
   return JSON.stringify(
     {
       generatedAt: new Date().toISOString(),
-      product: 'TraceMind',
+      product: 'RootCause Edu',
+      event: 'ConstructEd 2026',
       metrics,
       sessions: sessions.map((s) => {
         const branch = getActiveBranch(s);
@@ -131,7 +132,7 @@ export function formatReportJson(sessions: DiagnosticSession[]): string {
 export function formatReportText(sessions: DiagnosticSession[]): string {
   const metrics = computeImpactMetrics(sessions);
   const lines: string[] = [
-    'TRACEMIND — DIAGNOSTIC & IMPACT REPORT',
+    'ROOTCAUSE EDU — DIAGNOSTIC & IMPACT REPORT (ConstructEd 2026)',
     `Generated: ${new Date().toLocaleString()}`,
     '----------------------------------------',
     `Total Gaps Diagnosed: ${metrics.totalDiagnosed}`,

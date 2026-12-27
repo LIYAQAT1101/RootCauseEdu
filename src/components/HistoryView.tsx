@@ -195,7 +195,9 @@ export function HistoryView({
                   ) : session.repaired ? (
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-800">
                       <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                      Unlocked · Review 24h
+                      {session.transferSolved
+                        ? 'Unlocked · Transfer Passed'
+                        : 'Unlocked · Review 24h'}
                     </span>
                   ) : (
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-red-700">

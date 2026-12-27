@@ -85,7 +85,7 @@ export function DiagnosticTraceDrawer({
           className="mt-2.5 overflow-x-auto rounded-lg border border-slate-800 bg-slate-950 p-3.5 font-mono text-[11px] leading-relaxed text-slate-200"
         >
           <div className="mb-2 flex items-center justify-between gap-2 border-b border-slate-800 pb-2 text-[10px] text-slate-400">
-            <span>tracemind.local.engine :: deterministic_trace</span>
+            <span>rootcause-edu.local.engine :: deterministic_trace</span>
             <span className="text-emerald-400">0 network requests</span>
           </div>
           <dl className="grid gap-1.5 sm:grid-cols-[200px_1fr]">

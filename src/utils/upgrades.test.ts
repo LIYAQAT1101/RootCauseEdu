@@ -751,10 +751,57 @@ test('confidence-vs-accuracy matrix classifies all 4 quadrants and diagnostic re
   assert.equal(report.transferPassed, true);
   assert.equal(report.coachingTone, 'Direct Coach');
 
+  assert.equal(report.product, 'RootCause Edu');
+  assert.equal(report.event, 'ConstructEd 2026');
   assert.equal(
     formatDiagnosticReportFilename('Physics', 'kinematics_peak_v0'),
-    'tracemind-report-physics-kinematics_peak_v0.json',
+    'rootcause-edu-report-physics-kinematics_peak_v0.json',
   );
 });
+
+test('printable repair card HTML escapes user input safely and New Question alternates transfer problems', async () => {
+  const { formatRepairCardHtml, formatRepairCardFilename } = await import('./exportRepairCard');
+  const { generateTransferLocally } = await import('./localDiagnosticEngine');
+
+  const html = formatRepairCardHtml({
+    subject: 'Physics',
+    title: 'Velocity vs. Acceleration',
+    brokenPrerequisite: 'Confused zero speed with <script>alert(1)</script>',
+    oneSentenceRule: 'Zero velocity != zero acceleration when gravity acts.',
+    transferQuestion: 'Rock tossed up on the Moon?',
+    transferContext: 'Lunar Rock Toss',
+    studentRule: 'Gravity keeps pulling even at <b>peak</b>.',
+    repairedAtLabel: 'Dec 25, 2026',
+    confidenceScore: 94,
+  });
+
+  assert.match(html, /RootCause Edu Study Repair Card/);
+  assert.match(html, /ConstructEd 2026/);
+  assert.match(html, /@media print/);
+  assert.ok(!html.includes('<script>alert(1)</script>'));
+  assert.ok(html.includes('&lt;script&gt;alert(1)&lt;/script&gt;'));
+  assert.equal(
+    formatRepairCardFilename('Velocity vs. Acceleration'),
+    'rootcause-edu-repair-card-velocity-vs-acceleration.html',
+  );
+
+  const first = generateTransferLocally({
+    subject: 'Physics',
+    rootTitle: 'Velocity vs. Acceleration',
+  });
+  const second = generateTransferLocally({
+    subject: 'Physics',
+    rootTitle: 'Velocity vs. Acceleration',
+    previousQuestion: first.question,
+  });
+  assert.notEqual(first.question, second.question);
+  const third = generateTransferLocally({
+    subject: 'Physics',
+    rootTitle: 'Velocity vs. Acceleration',
+    previousQuestion: second.question,
+  });
+  assert.equal(third.question, first.question);
+});
+
 
 

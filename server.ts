@@ -32,11 +32,11 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`TraceMind frontend server listening on http://localhost:${PORT}`);
+    console.log(`RootCause Edu frontend server listening on http://localhost:${PORT}`);
   });
 }
 
 startServer().catch((err) => {
-  console.error('Failed to start TraceMind server:', err);
+  console.error('Failed to start RootCause Edu server:', err);
   process.exit(1);
 });
